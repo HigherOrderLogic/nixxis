@@ -50,6 +50,7 @@ in {
       nix.enable = lib'.mkEnableTrueOption "nix";
       rust.enable = lib'.mkEnableTrueOption "rust";
       cpp.enable = lib'.mkEnableTrueOption "cpp";
+      typescript.enable = lib'.mkEnableTrueOption "typescript";
       python.enable = lib'.mkEnableTrueOption "python";
       java.enable = lib'.mkEnableTrueOption "java";
       typst.enable = lib'.mkEnableTrueOption "typst";
@@ -138,49 +139,77 @@ in {
         };
         "helix/languages.toml" = {
           generator = toml.generate "helix-languages-config.toml";
-          value = lib.mkMerge [
-            {
-              language = builtins.concatLists [
-                (lib.optional cfg.languages.nix.enable {
-                  name = "nix";
-                  language-servers = ["nil" "nixd"];
-                })
-                (lib.optional cfg.languages.rust.enable {
-                  name = "rust";
-                  language-servers = ["rust-analyzer"];
-                })
-                (lib.optional cfg.languages.cpp.enable {
-                  name = "cpp";
-                  language-servers = ["clangd"];
-                })
-                (lib.optional cfg.languages.python.enable {
-                  name = "python";
-                  language-servers = ["basedpyright" "ruff"];
-                })
-                (lib.optional cfg.languages.java.enable {
-                  name = "java";
-                  language-servers = ["jdtls"];
-                })
-                (lib.optional cfg.languages.typst.enable {
-                  name = "typst";
-                  language-servers = ["tinymist"];
-                })
-                (lib.optional cfg.languages.markdown.enable {
-                  name = "markdown";
-                  language-servers = ["marksman" "harper-ls"];
-                })
-                (lib.optional cfg.languages.yaml.enable {
-                  name = "yaml";
-                  language-servers = ["yaml-language-server"];
-                })
-                (lib.optional cfg.languages.nu.enable {
-                  name = "nu";
-                  language-servers = ["nu-lsp" "nu-lint"];
-                })
-              ];
-            }
-            (lib.mkIf cfg.languages.rust.enable {language-server.rust-analyzer.config.check.command = "clippy";})
-          ];
+          value = {
+            language = builtins.concatLists [
+              (lib.optional cfg.languages.nix.enable {
+                name = "nix";
+                language-servers = ["nil" "nixd"];
+              })
+              (lib.optional cfg.languages.rust.enable {
+                name = "rust";
+                language-servers = ["rust-analyzer"];
+              })
+              (lib.optional cfg.languages.cpp.enable {
+                name = "cpp";
+                language-servers = ["clangd"];
+              })
+              (lib.optionals cfg.languages.typescript.enable (map (name: {
+                inherit name;
+                language-servers = ["typescript-go"];
+              }) ["typescript" "javascript" "tsx" "jsx"]))
+              (lib.optional cfg.languages.python.enable {
+                name = "python";
+                language-servers = ["basedpyright" "ruff"];
+              })
+              (lib.optional cfg.languages.java.enable {
+                name = "java";
+                language-servers = ["jdtls"];
+              })
+              (lib.optional cfg.languages.typst.enable {
+                name = "typst";
+                language-servers = ["tinymist"];
+              })
+              (lib.optional cfg.languages.markdown.enable {
+                name = "markdown";
+                language-servers = ["marksman" "harper-ls"];
+              })
+              (lib.optional cfg.languages.yaml.enable {
+                name = "yaml";
+                language-servers = ["yaml-language-server"];
+              })
+              (lib.optional cfg.languages.nu.enable {
+                name = "nu";
+                language-servers = ["nu-lsp" "nu-lint"];
+              })
+            ];
+            language-server = {
+              rust-analyzer = lib.mkIf cfg.languages.rust.enable {config.check.command = "clippy";};
+              typescript-go = lib.mkIf cfg.languages.typescript.enable {
+                command = lib.getExe pkgs.typescript;
+                args = ["--lsp" "--stdio"];
+                config = lib.pipe ["typescript" "javascript"] [
+                  (map (l:
+                    lib.nameValuePair l {
+                      inlayHints = {
+                        parameterNames = {
+                          enabled = "all";
+                          suppressWhenArgumentMatchesName = false;
+                        };
+                        parameterTypes.enabled = true;
+                        variableTypes = {
+                          enabled = true;
+                          suppressWhenTypeMatchesName = false;
+                        };
+                        propertyDeclarationTypes.enabled = true;
+                        functionLikeReturnTypes.enabled = true;
+                        enumMemberValues.enabled = true;
+                      };
+                    }))
+                  builtins.listToAttrs
+                ];
+              };
+            };
+          };
         };
       };
     };
