@@ -36,9 +36,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "6072f67d9fe0f1c1182f72cc5d4f2ca5f047bf9e",
-      "url": "https://github.com/niri-wm/niri/archive/6072f67d9fe0f1c1182f72cc5d4f2ca5f047bf9e.tar.gz",
-      "hash": "sha256-yif75UVBA3wY6uafe0CdpbSm9CL8d2rYYNKdDYXuBIE="
+      "revision": "cdd93aa124872d7e6e13a8bac95522e688d7583d",
+      "url": "https://github.com/niri-wm/niri/archive/cdd93aa124872d7e6e13a8bac95522e688d7583d.tar.gz",
+      "hash": "sha256-rKSRxjoZk2/zxcRRtRphn3NBBWdL0EUBbnVj4qAfi2Q="
     },
     "nix-flatpak": {
       "type": "Git",
