@@ -5,10 +5,6 @@
       url = "github:manic-systems/nixos-core";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hjem = {
-      url = "github:feel-co/hjem";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nixos-wsl = {
       url = "github:nix-community/nixos-wsl";
       inputs = {

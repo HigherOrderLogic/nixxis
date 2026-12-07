@@ -1,25 +1,5 @@
 {
   "nodes": {
-    "hjem": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796127263,
-        "narHash": "sha256-3baDGAqh9WHnXmWUvf/lAuwhY0+yIeNYvGhOcfUg7cw=",
-        "owner": "feel-co",
-        "repo": "hjem",
-        "rev": "ac916fbd74489f393eace13ad36e46c780cee273",
-        "type": "github"
-      },
-      "original": {
-        "owner": "feel-co",
-        "repo": "hjem",
-        "type": "github"
-      }
-    },
     "nixos-core": {
       "inputs": {
         "nixpkgs": [
@@ -79,7 +59,6 @@
     },
     "root": {
       "inputs": {
-        "hjem": "hjem",
         "nixos-core": "nixos-core",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs"

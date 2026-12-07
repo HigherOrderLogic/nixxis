@@ -27,6 +27,19 @@
       "url": "https://github.com/higherorderlogic/hx/archive/4ded91cd361f7d2619d03852526254e5fb4677a9.tar.gz",
       "hash": "sha256-tMCYpTXDFySGsGpY1KLs0q99oB15pSOqlA04/mZvTtk="
     },
+    "hjem": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "feel-co",
+        "repo": "hjem"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "1b32026163d76a9a4c7825aaf0f1a350babb21d3",
+      "url": "https://github.com/feel-co/hjem/archive/1b32026163d76a9a4c7825aaf0f1a350babb21d3.tar.gz",
+      "hash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU="
+    },
     "niri": {
       "type": "Git",
       "repository": {

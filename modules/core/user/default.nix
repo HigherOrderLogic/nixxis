@@ -1,5 +1,5 @@
 {
-  inputs,
+  pins,
   lib,
   config,
   pkgs,
@@ -11,7 +11,7 @@ in {
     type = lib.types.str;
     description = "Set the username for your user.";
   };
-  imports = [inputs.hjem.nixosModules.default (lib.mkAliasOptionModule ["hj"] ["hjem" "users" username])];
+  imports = [(import "${pins.hjem}/modules/nixos/default.nix").default (lib.mkAliasOptionModule ["hj"] ["hjem" "users" username])];
   config = {
     programs.less.enable = lib.mkForce false;
     hjem = {
