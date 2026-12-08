@@ -23,9 +23,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "4ded91cd361f7d2619d03852526254e5fb4677a9",
-      "url": "https://github.com/higherorderlogic/hx/archive/4ded91cd361f7d2619d03852526254e5fb4677a9.tar.gz",
-      "hash": "sha256-tMCYpTXDFySGsGpY1KLs0q99oB15pSOqlA04/mZvTtk="
+      "revision": "33b1480b2944641513318433198f20d2e4bc5b97",
+      "url": "https://github.com/higherorderlogic/hx/archive/33b1480b2944641513318433198f20d2e4bc5b97.tar.gz",
+      "hash": "sha256-wFxYzuXlFxAnq2UN+3mjAUM9FdtN9Jx7N29zBF0Gl6w="
     },
     "hjem": {
       "type": "Git",
