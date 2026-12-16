@@ -10,6 +10,14 @@
       Storage = "volatile";
       MaxRetensionSec = "1day";
     };
+    security = {
+      sudo.enable = false;
+      run0 = {
+        enable = true;
+        enableSudoAlias = true;
+        persistentAuth.enable = true;
+      };
+    };
     documentation = {
       info.enable = false;
       nixos.enable = false;
