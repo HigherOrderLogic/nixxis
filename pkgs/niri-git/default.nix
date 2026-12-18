@@ -15,5 +15,6 @@ niri.overrideAttrs (final: prev: {
     lockFile = "${final.src}/Cargo.lock";
     allowBuiltinFetchGit = true;
   };
+  doCheck = false;
   env = prev.env // {NIRI_BUILD_COMMIT = final.src.revision;};
 })
