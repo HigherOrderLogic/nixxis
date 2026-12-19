@@ -75,9 +75,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "905f3e6f1e78165e79457c0bbe7ec4b885a5fce1",
-      "url": "https://github.com/nix-community/nix-index-database/archive/905f3e6f1e78165e79457c0bbe7ec4b885a5fce1.tar.gz",
-      "hash": "sha256-p1dA8lUFQTLJfDI2gaTZQ+CcMKw3nxvyHNbwpVMy2rY="
+      "revision": "994c41041a6b4f1e58d01fe07f69a881553678e7",
+      "url": "https://github.com/nix-community/nix-index-database/archive/994c41041a6b4f1e58d01fe07f69a881553678e7.tar.gz",
+      "hash": "sha256-hhm/mu8BU4J3NYffSz8I7B/NChaKE8M5kbU0f/xFMGY="
     },
     "quickshell": {
       "type": "Git",
