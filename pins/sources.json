@@ -1,19 +1,5 @@
 {
   "pins": {
-    "foot-inertial": {
-      "type": "Git",
-      "repository": {
-        "type": "Forgejo",
-        "server": "https://codeberg.org/",
-        "owner": "cismonx",
-        "repo": "foot"
-      },
-      "branch": "feat/inertial-scrolling",
-      "submodules": false,
-      "revision": "941a185639f602c63eb24b5f63571d6796f71a70",
-      "url": "https://codeberg.org/cismonx/foot/archive/941a185639f602c63eb24b5f63571d6796f71a70.tar.gz",
-      "hash": "sha256-NTcJZPm1N6pX1V4ygQKdCDCt1TKeaqVGp7RePBYkwOM="
-    },
     "helix": {
       "type": "Git",
       "repository": {
@@ -78,19 +64,6 @@
       "revision": "905f3e6f1e78165e79457c0bbe7ec4b885a5fce1",
       "url": "https://github.com/nix-community/nix-index-database/archive/905f3e6f1e78165e79457c0bbe7ec4b885a5fce1.tar.gz",
       "hash": "sha256-p1dA8lUFQTLJfDI2gaTZQ+CcMKw3nxvyHNbwpVMy2rY="
-    },
-    "quickshell": {
-      "type": "Git",
-      "repository": {
-        "type": "GitHub",
-        "owner": "quickshell-mirror",
-        "repo": "quickshell"
-      },
-      "branch": "master",
-      "submodules": false,
-      "revision": "783c953987dc56ff0601abe6845ed96f1d00495a",
-      "url": "https://github.com/quickshell-mirror/quickshell/archive/783c953987dc56ff0601abe6845ed96f1d00495a.tar.gz",
-      "hash": "sha256-lLbV66V3RMNp1l8/UelmR4YzoJ5ONtgvEtiUMJATH/o="
     }
   },
   "version": 8
