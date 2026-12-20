@@ -13,7 +13,7 @@
         wifiBackend = "iwd";
         stevenblack = {
           enable = true;
-          whitelistRegex = [".*\\.donmai\\.us"];
+          whitelistRegex = [ ".*\\.donmai\\.us" ];
         };
       };
       zswap = {
@@ -53,7 +53,7 @@
       fcitx5.enable = true;
       flatpak = {
         enable = true;
-        packages = ["one.ablaze.floorp"];
+        packages = [ "one.ablaze.floorp" ];
       };
       ly.enable = true;
       pipewire.enable = true;

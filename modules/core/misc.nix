@@ -1,4 +1,4 @@
-{lib, ...}: {
+{ lib, ... }: {
   config = {
     boot.tmp = {
       useTmpfs = true;
@@ -22,6 +22,6 @@
       info.enable = false;
       nixos.enable = false;
     };
-    environment.defaultPackages = lib.mkDefault [];
+    environment.defaultPackages = lib.mkDefault [ ];
   };
 }

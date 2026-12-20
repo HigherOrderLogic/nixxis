@@ -2,9 +2,11 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.cfg.programs.nh;
-in {
+in
+{
   options.cfg.programs.nh.enable = lib.mkEnableOption "nh";
   config = lib.mkIf cfg.enable {
     programs.nh = {

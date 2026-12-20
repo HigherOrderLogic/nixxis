@@ -2,9 +2,11 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.cfg.services.ly;
-in {
+in
+{
   options.cfg.services.ly.enable = lib.mkEnableOption "ly";
   config = lib.mkIf cfg.enable {
     services.displayManager.ly = {

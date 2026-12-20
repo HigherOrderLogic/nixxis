@@ -1,3 +1,3 @@
 {
-  imports = [./environment.nix];
+  imports = [ ./environment.nix ];
 }

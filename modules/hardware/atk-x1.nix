@@ -2,9 +2,11 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.cfg.hardware.atk-x1;
-in {
+in
+{
   options.cfg.hardware.atk-x1.enable = lib.mkEnableOption "ATK X1 mouse series";
   config = lib.mkIf cfg.enable {
     services.udev.extraRules = ''

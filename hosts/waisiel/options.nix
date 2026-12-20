@@ -1,7 +1,8 @@
 let
   gitName = "HigherOrderLogic";
   gitEmail = "73709188+HigherOrderLogic@users.noreply.github.com";
-in {
+in
+{
   cfg = {
     core.username = "kamn";
     profiles.wsl = {

@@ -2,9 +2,11 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.cfg.services.pipewire;
-in {
+in
+{
   options.cfg.services.pipewire.enable = lib.mkEnableOption "pipewire";
   config = lib.mkIf cfg.enable {
     services.pipewire = {

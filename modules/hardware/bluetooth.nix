@@ -2,9 +2,11 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.cfg.hardware.bluetooth;
-in {
+in
+{
   options.cfg.hardware.bluetooth.enable = lib.mkEnableOption "bluetooth";
   config = lib.mkIf cfg.enable {
     hardware.bluetooth = {

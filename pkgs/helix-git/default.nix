@@ -1,7 +1,8 @@
 {
   pins,
   callPackage,
-}: let
+}:
+let
   pin = pins.helix;
 in
-  callPackage "${pin}/default.nix" {gitRev = pin.revision;}
+callPackage "${pin}/default.nix" { gitRev = pin.revision; }

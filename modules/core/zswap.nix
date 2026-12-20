@@ -2,11 +2,18 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.cfg.core.zswap;
-in {
+in
+{
   options.cfg.core.zswap.enable = lib.mkEnableOption "zswap";
-  imports = [(lib.mkAliasOptionModule ["cfg" "core" "zswap" "maxPoolPercent"] ["boot" "zswap" "maxPoolPercent"])];
+  imports = [
+    (lib.mkAliasOptionModule
+      [ "cfg" "core" "zswap" "maxPoolPercent" ]
+      [ "boot" "zswap" "maxPoolPercent" ]
+    )
+  ];
   config = lib.mkIf cfg.enable {
     boot = {
       zswap.enable = true;

@@ -3,11 +3,16 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.cfg.core.boot;
-in {
+in
+{
   options.cfg.core.boot.enable = lib.mkEnableOption "boot";
-  imports = [inputs.nixos-core.nixosModules.default (lib.mkAliasOptionModule ["cfg" "core" "boot" "nixos-core"] ["system" "nixos-core"])];
+  imports = [
+    inputs.nixos-core.nixosModules.default
+    (lib.mkAliasOptionModule [ "cfg" "core" "boot" "nixos-core" ] [ "system" "nixos-core" ])
+  ];
   config = lib.mkIf cfg.enable {
     boot.loader = {
       systemd-boot = {

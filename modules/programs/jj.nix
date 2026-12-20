@@ -4,11 +4,13 @@
   lib,
   lib',
   ...
-}: let
+}:
+let
   cfg = config.cfg.programs.jj;
 
-  toml = pkgs.formats.toml {};
-in {
+  toml = pkgs.formats.toml { };
+in
+{
   options.cfg.programs.jj = {
     enable = lib.mkEnableOption "jj";
     name = lib.mkOption {
@@ -25,15 +27,21 @@ in {
   };
   config = lib.mkIf cfg.enable {
     hj = {
-      packages = with pkgs; [jujutsu];
+      packages = with pkgs; [ jujutsu ];
       xdg.config.files."jj/config.toml" = {
         generator = toml.generate "jj-config";
         value = lib.mkMerge [
           {
-            user = {inherit (cfg) name email;};
+            user = { inherit (cfg) name email; };
           }
           (lib.mkIf cfg.integrations.difftastic.enable {
-            ui.diff-formatter = [(lib.getExe pkgs.difftastic) "--display=side-by-side" "--color=always" "$left" "$right"];
+            ui.diff-formatter = [
+              (lib.getExe pkgs.difftastic)
+              "--display=side-by-side"
+              "--color=always"
+              "$left"
+              "$right"
+            ];
           })
         ];
       };

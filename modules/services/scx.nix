@@ -3,9 +3,11 @@
   config,
   pkgs,
   ...
-}: let
+}:
+let
   cfg = config.cfg.services.scx;
-in {
+in
+{
   options.cfg.services.scx = {
     enable = lib.mkEnableOption "scx";
     scheduler = lib.mkOption {
@@ -17,7 +19,7 @@ in {
   config = lib.mkIf cfg.enable {
     services.scx-loader = {
       enable = true;
-      schedsPackages = [pkgs.scx.rustscheds];
+      schedsPackages = [ pkgs.scx.rustscheds ];
       config.default_sched = cfg.scheduler;
     };
   };

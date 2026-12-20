@@ -3,9 +3,11 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") config.nix.registry;
-in {
+in
+{
   config = {
     nix = {
       inherit nixPath;
@@ -18,14 +20,17 @@ in {
             repo = "hulse";
           };
         }
-        (builtins.mapAttrs (_: flake: {inherit flake;}) inputs)
+        (builtins.mapAttrs (_: flake: { inherit flake; }) inputs)
       ];
       settings = {
-        experimental-features = ["nix-command" "flakes"];
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
         auto-optimise-store = true;
         accept-flake-config = true;
-        allowed-users = ["@wheel"];
-        trusted-users = ["@wheel"];
+        allowed-users = [ "@wheel" ];
+        trusted-users = [ "@wheel" ];
         nix-path = nixPath;
         flake-registry = "";
         warn-dirty = false;

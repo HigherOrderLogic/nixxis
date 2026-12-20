@@ -2,9 +2,11 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   cfg = config.cfg.core.zram;
-in {
+in
+{
   options.cfg.core.zram.enable = lib.mkEnableOption "zram";
   config = lib.mkIf cfg.enable {
     boot.kernel.sysctl = {

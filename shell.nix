@@ -3,6 +3,6 @@
   npins,
 }:
 mkShell {
-  packages = [npins];
+  packages = [ npins ];
   env.NPINS_DIRECTORY = "pins";
 }

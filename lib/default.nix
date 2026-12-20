@@ -1,7 +1,8 @@
-{lib}: {
-  types = import ./types.nix {inherit lib;};
+{ lib }: {
+  types = import ./types.nix { inherit lib; };
 
-  mkEnableTrueOption = name:
+  mkEnableTrueOption =
+    name:
     (lib.mkEnableOption name)
     // {
       default = true;

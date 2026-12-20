@@ -1,3 +1,7 @@
 {
-  imports = [./atk-x1.nix ./bluetooth.nix ./magic-trackpad-clone.nix];
+  imports = [
+    ./atk-x1.nix
+    ./bluetooth.nix
+    ./magic-trackpad-clone.nix
+  ];
 }
