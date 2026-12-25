@@ -13,7 +13,10 @@
         wifiBackend = "iwd";
         stevenblack = {
           enable = true;
-          whitelistRegex = [ ".*\\.donmai\\.us" ];
+          whitelistRegex = [
+            ".*\\.donmai\\.us"
+            ".*\\.4chan\\.org"
+          ];
         };
       };
       zswap = {
