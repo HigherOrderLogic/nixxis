@@ -26,6 +26,19 @@
       "url": "https://github.com/feel-co/hjem/archive/1b32026163d76a9a4c7825aaf0f1a350babb21d3.tar.gz",
       "hash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU="
     },
+    "nib": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "manic-systems",
+        "repo": "nib"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "1a00aff4d1b8b0a2ebda30162d1a2ffb16e80a37",
+      "url": "https://github.com/manic-systems/nib/archive/1a00aff4d1b8b0a2ebda30162d1a2ffb16e80a37.tar.gz",
+      "hash": "sha256-5op2c2V01yvRsCn0zWJ7AyxIHU/we0DLb377DOf/vqY="
+    },
     "niri": {
       "type": "Git",
       "repository": {
