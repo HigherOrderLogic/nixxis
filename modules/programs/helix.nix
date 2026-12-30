@@ -18,13 +18,6 @@ let
       wrapProgram $out/bin/hx --prefix PATH : ${
         lib.makeBinPath (
           builtins.concatLists [
-            (lib.optionals cfg.languages.nix.enable (
-              with pkgs;
-              [
-                nil
-                nixd
-              ]
-            ))
             (lib.optional cfg.languages.rust.enable pkgs.rust-analyzer)
             (lib.optional cfg.languages.cpp.enable (
               pkgs.writeShellScriptBin "clangd" ''
@@ -189,10 +182,7 @@ in
             language = builtins.concatLists [
               (lib.optional cfg.languages.nix.enable {
                 name = "nix";
-                language-servers = [
-                  "nil"
-                  "nixd"
-                ];
+                language-servers = [ "nib" ];
               })
               (lib.optional cfg.languages.rust.enable {
                 name = "rust";
@@ -250,6 +240,14 @@ in
               })
             ];
             language-server = {
+              nib = lib.mkIf cfg.languages.nix.enable {
+                command = lib.getExe pkgs.localPackages.nib;
+                args = [ "lsp" ];
+                config.configuration.eval = {
+                  binary = lib.getExe config.nix.package;
+                  import-from-derivation = true;
+                };
+              };
               rust-analyzer = lib.mkIf cfg.languages.rust.enable { config.check.command = "clippy"; };
               typescript-go = lib.mkIf cfg.languages.typescript.enable {
                 command = lib.getExe pkgs.typescript;
