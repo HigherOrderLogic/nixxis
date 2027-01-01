@@ -35,9 +35,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "1a00aff4d1b8b0a2ebda30162d1a2ffb16e80a37",
-      "url": "https://github.com/manic-systems/nib/archive/1a00aff4d1b8b0a2ebda30162d1a2ffb16e80a37.tar.gz",
-      "hash": "sha256-5op2c2V01yvRsCn0zWJ7AyxIHU/we0DLb377DOf/vqY="
+      "revision": "ff9ea4b36355346de9dcb79230b1b3e6d4da8e7f",
+      "url": "https://github.com/manic-systems/nib/archive/ff9ea4b36355346de9dcb79230b1b3e6d4da8e7f.tar.gz",
+      "hash": "sha256-sGDnkh/JjAXDIOkSdQntqQguYUyWejXZvtviqskubug="
     },
     "niri": {
       "type": "Git",
