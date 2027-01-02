@@ -22,9 +22,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "1b32026163d76a9a4c7825aaf0f1a350babb21d3",
-      "url": "https://github.com/feel-co/hjem/archive/1b32026163d76a9a4c7825aaf0f1a350babb21d3.tar.gz",
-      "hash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU="
+      "revision": "04b767d09f57e95ecda5f7d789286d321f0f353c",
+      "url": "https://github.com/feel-co/hjem/archive/04b767d09f57e95ecda5f7d789286d321f0f353c.tar.gz",
+      "hash": "sha256-d65suGvH/3uH2nP3FkYe3fv7nE9YkrVuZfgRdUyMBGQ="
     },
     "nib": {
       "type": "Git",
