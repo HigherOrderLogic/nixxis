@@ -61,6 +61,10 @@ in
             ExecStart = lib.getExe pkgs.soteria;
             Restart = "on-failure";
           };
+          wl-clip-persist = makeWantedByNiriService "Wl-clip-persist" {
+            ExecStart = "${lib.getExe pkgs.wl-clip-persist} --clipboard both";
+            Restart = "on-failure";
+          };
         }
         (makeWlPasteWatcherService "image")
         (makeWlPasteWatcherService "text")
